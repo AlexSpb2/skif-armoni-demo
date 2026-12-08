@@ -21545,13 +21545,24 @@
     font-size: 22px; line-height: 1; cursor: pointer; color: #212529;
   }
   .skif-modal-close:hover { background: #ffe226; border-color: #ffe226; }
+  .skif-cfg-bar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 14px; padding: 10px 12px;
+    background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px;
+  }
+  .skif-cfg-group {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .skif-cfg-label {
+    font-size: 12px; font-weight: 700; color: #6c757d; text-transform: uppercase; letter-spacing: 0.03em;
+  }
   .skif-finish-switch {
-    display: inline-flex; background: #f1f3f5; border: 1px solid #dee2e6;
-    border-radius: 8px; padding: 3px; gap: 4px;
+    display: inline-flex; background: #e9ecef; border: 1px solid #dee2e6;
+    border-radius: 8px; padding: 3px; gap: 3px;
   }
   .skif-finish-switch button {
-    border: 0; background: transparent; padding: 7px 16px; border-radius: 6px;
-    font-size: 14px; font-weight: 600; color: #6c757d; cursor: pointer;
+    border: 0; background: transparent; padding: 6px 12px; border-radius: 6px;
+    font-size: 13px; font-weight: 600; color: #495057; cursor: pointer;
   }
   .skif-finish-switch button.active {
     background: #ffe226; color: #212529; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
@@ -21601,25 +21612,46 @@
   }
 </style>
 
-<!-- Modal 1: Interior Photo Renders with Matte/Glossy Switch -->
+<!-- Modal 1: Interior Configurator (Finish x Thickness x Width, 18 variants x 3 angles) -->
 <div class="skif-modal-backdrop" id="modalInterior">
   <div class="skif-modal">
     <button type="button" class="skif-modal-close" data-close="modalInterior">&times;</button>
     <div class="skif-modal-head">
       <h3 class="skif-modal-title"><span class="skif-pill-code">№270Л</span> Армони — Пример интерьера</h3>
-      <div class="skif-finish-switch" id="finishSwitch">
-        <button type="button" class="active" data-finish="matte">Матовый (Л)</button>
-        <button type="button" data-finish="glossy">Глянцевый (Г)</button>
+    </div>
+    <div class="skif-cfg-bar">
+      <div class="skif-cfg-group">
+        <span class="skif-cfg-label">Поверхность:</span>
+        <div class="skif-finish-switch" id="finishSwitch">
+          <button type="button" class="active" data-finish="matte">Матовый (Л)</button>
+          <button type="button" data-finish="glossy">Глянцевый (Г)</button>
+        </div>
+      </div>
+      <div class="skif-cfg-group">
+        <span class="skif-cfg-label">Толщина:</span>
+        <div class="skif-finish-switch" id="thickSwitch">
+          <button type="button" class="active" data-thick="16">16 мм</button>
+          <button type="button" data-thick="38">38 мм</button>
+          <button type="button" data-thick="60">60 мм</button>
+        </div>
+      </div>
+      <div class="skif-cfg-group">
+        <span class="skif-cfg-label">Ширина:</span>
+        <div class="skif-finish-switch" id="widthSwitch">
+          <button type="button" data-width="600">600 мм</button>
+          <button type="button" class="active" data-width="800">800 мм</button>
+          <button type="button" data-width="1200">1200 мм</button>
+        </div>
       </div>
     </div>
     <div class="skif-stage">
-      <img id="interiorMainImg" src="assets/kitchen_01_matte.jpg" alt="Интерьер 270Л Армони">
-      <div class="skif-stage-caption" id="interiorCaption">Фронтальный вид · Матовый (Л)</div>
+      <img id="interiorMainImg" src="assets/kitchen_cfg/t16_w800_matte_01.webp" alt="Интерьер 270Л Армони">
+      <div class="skif-stage-caption" id="interiorCaption">Фронтальный вид · Матовый (Л) · 16 мм × 800 мм</div>
     </div>
     <div class="skif-thumbs" id="interiorThumbs">
-      <button type="button" class="skif-thumb active" data-idx="0"><img src="assets/kitchen_01_matte.jpg" alt="Ракурс 1"></button>
-      <button type="button" class="skif-thumb" data-idx="1"><img src="assets/kitchen_02_matte.jpg" alt="Ракурс 2"></button>
-      <button type="button" class="skif-thumb" data-idx="2"><img src="assets/kitchen_03_matte.jpg" alt="Ракурс 3"></button>
+      <button type="button" class="skif-thumb active" data-idx="0"><img src="assets/kitchen_cfg/t16_w800_matte_01.webp" alt="Фронтальный вид"></button>
+      <button type="button" class="skif-thumb" data-idx="1"><img src="assets/kitchen_cfg/t16_w800_matte_02.webp" alt="Верхняя диагональ"></button>
+      <button type="button" class="skif-thumb" data-idx="2"><img src="assets/kitchen_cfg/t16_w800_matte_03.webp" alt="Крупный план"></button>
     </div>
   </div>
 </div>
@@ -21650,30 +21682,48 @@
 
 <script>
 (function() {
-  const SHOTS = [
-    { label: "Фронтальный вид", matte: "assets/kitchen_01_matte.jpg", glossy: "assets/kitchen_01_glossy.jpg" },
-    { label: "Верхний диагональный ракурс", matte: "assets/kitchen_02_matte.jpg", glossy: "assets/kitchen_02_glossy.jpg" },
-    { label: "Крупный план столешницы и фартука", matte: "assets/kitchen_03_matte.jpg", glossy: "assets/kitchen_03_glossy.jpg" }
+  const CAMS = [
+    { tag: "01", label: "Фронтальный вид" },
+    { tag: "02", label: "Верхняя диагональ" },
+    { tag: "03", label: "Крупный план столешницы и фартука" }
   ];
-  let curIdx = 0, curFinish = "matte";
+  let curIdx = 0, curFinish = "matte", curThick = 16, curWidth = 800;
   const mainImg = document.getElementById("interiorMainImg");
   const caption = document.getElementById("interiorCaption");
   const thumbBtns = document.querySelectorAll("#interiorThumbs .skif-thumb");
   const finBtns = document.querySelectorAll("#finishSwitch button");
+  const thickBtns = document.querySelectorAll("#thickSwitch button");
+  const widthBtns = document.querySelectorAll("#widthSwitch button");
+
+  function cfgUrl(t, w, f, camTag) {
+    return "assets/kitchen_cfg/t" + t + "_w" + w + "_" + f + "_" + camTag + ".webp";
+  }
 
   function renderGallery() {
-    const s = SHOTS[curIdx];
-    mainImg.src = s[curFinish];
-    caption.textContent = s.label + " · " + (curFinish === "matte" ? "Матовый (Л)" : "Глянцевый (Г)");
+    const cam = CAMS[curIdx];
+    mainImg.src = cfgUrl(curThick, curWidth, curFinish, cam.tag);
+    caption.textContent = cam.label + " · " + (curFinish === "matte" ? "Матовый (Л)" : "Глянцевый (Г)") + " · " + curThick + " мм × " + curWidth + " мм";
     thumbBtns.forEach((b, i) => {
       b.classList.toggle("active", i === curIdx);
-      b.querySelector("img").src = SHOTS[i][curFinish];
+      b.querySelector("img").src = cfgUrl(curThick, curWidth, curFinish, CAMS[i].tag);
     });
   }
   finBtns.forEach(b => b.addEventListener("click", () => {
     finBtns.forEach(x => x.classList.remove("active"));
     b.classList.add("active");
     curFinish = b.dataset.finish;
+    renderGallery();
+  }));
+  thickBtns.forEach(b => b.addEventListener("click", () => {
+    thickBtns.forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curThick = Number(b.dataset.thick);
+    renderGallery();
+  }));
+  widthBtns.forEach(b => b.addEventListener("click", () => {
+    widthBtns.forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curWidth = Number(b.dataset.width);
     renderGallery();
   }));
   thumbBtns.forEach(b => b.addEventListener("click", () => {
