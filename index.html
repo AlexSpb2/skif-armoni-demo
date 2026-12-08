@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>№ 270Л Армони — Фабрика СКИФ (Демо-концепт карточки декора)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8f9fa;
+      --border: #dee2e6;
+      --text: #212529;
+      --muted: #6c757d;
+      --accent: #b8292f;
+      --accent-dark: #931f24;
+      --radius: 10px;
+      --shadow: 0 8px 28px rgba(17, 24, 39, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top utility bar + SKIF header */
+    .topbar {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 38px; gap: 16px; flex-wrap: wrap;
+    }
+    .header {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 68px; gap: 24px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 22px; letter-spacing: 0.06em;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 6px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-size: 15px; font-weight: 800;
+    }
+    .nav { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: #343a40; }
+    .nav span { cursor: default; opacity: 0.85; }
+    .nav span.active { color: var(--accent); opacity: 1; font-weight: 600; }
+
+    .breadcrumbs {
+      padding: 18px 0 8px;
+      font-size: 13px; color: var(--muted);
+    }
+    .breadcrumbs span.sep { margin: 0 8px; color: #adb5bd; }
+
+    /* Hero product block */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 34px;
+      align-items: start;
+      padding: 16px 0 42px;
+    }
+    @media (max-width: 960px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+
+    /* Gallery Card */
+    .gallery-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .gallery-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+    }
+    .toolbar-label { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .segmented button {
+      border: 0; background: transparent;
+      padding: 7px 16px; border-radius: 6px;
+      font-size: 14px; font-weight: 600; color: var(--muted);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .segmented button.active {
+      background: #fff; color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .segmented button[data-finish="glossy"].active {
+      color: var(--accent);
+    }
+
+    .main-stage {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1f3f5;
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+    }
+    .main-stage img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: opacity 0.18s ease;
+    }
+    .stage-badge {
+      position: absolute; left: 12px; bottom: 12px;
+      background: rgba(20, 22, 26, 0.78); color: #fff;
+      font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb {
+      border: 2px solid transparent;
+      border-radius: 7px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg-soft);
+      aspect-ratio: 4 / 3;
+      padding: 0;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb.active { border-color: var(--accent); }
+
+    /* Info column */
+    .badge-new {
+      display: inline-block; background: #eef6ee; color: #198754;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+
+    .spec-table {
+      width: 100%; border-collapse: collapse; margin-bottom: 22px;
+      font-size: 14px;
+    }
+    .spec-table tr { border-bottom: 1px solid #edf0f3; }
+    .spec-table td { padding: 11px 4px; vertical-align: top; }
+    .spec-table td:first-child { color: var(--muted); width: 46%; }
+    .spec-table td:last-child { font-weight: 600; }
+
+    .color-note {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: #343a40;
+    }
+
+    /* Section blocks */
+    .section {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 22px; font-weight: 700; }
+    .section-head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+    .two-col-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 960px) {
+      .two-col-showcase { grid-template-columns: 1fr; }
+    }
+
+    /* 360 Corner Viewer (no finish switcher) */
+    .viewer-360 {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .viewer-canvas {
+      position: relative;
+      background: radial-gradient(circle at 50% 58%, #ffffff 0%, #f4f5f7 100%);
+      border-radius: 8px;
+      aspect-ratio: 1 / 1;
+      max-height: 430px;
+      margin: 0 auto;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      display: grid;
+      place-items: center;
+    }
+    .viewer-canvas:active { cursor: grabbing; }
+    .viewer-canvas img {
+      width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+    }
+    .viewer-hud {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 12px; gap: 10px; flex-wrap: wrap;
+      font-size: 13px; color: var(--muted);
+    }
+    .btn-ghost {
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: #e9ecef; }
+
+    /* Black video placeholder */
+    .video-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .video-placeholder {
+      position: relative;
+      background: #0d0f13;
+      color: #fff;
+      border-radius: 8px;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .play-circle {
+      width: 68px; height: 68px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.08);
+      display: grid; place-items: center;
+      margin-bottom: 16px;
+    }
+    .play-triangle {
+      width: 0; height: 0; margin-left: 5px;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 20px solid rgba(255,255,255,0.85);
+    }
+    .video-placeholder h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+    .video-placeholder p { margin: 0; font-size: 13px; color: #9aa4b2; max-width: 340px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(15, 17, 21, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 8px; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 24px;
+      background: rgba(255,255,255,0.14); color: #fff;
+      border: 0; width: 40px; height: 40px; border-radius: 50%;
+      font-size: 22px; cursor: pointer;
+    }
+
+    footer {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>Санкт-Петербург · Отдел оптовых продаж: +7 (812) 242-12-12</div>
+      <div>Демо-макет новой карточки декора</div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">С</div>
+        <div>СКИФ</div>
+      </div>
+      <nav class="nav">
+        <span class="active">Каталог декоров</span>
+        <span>Столешницы Эталон</span>
+        <span>Мебельные щиты</span>
+        <span>Тиснения</span>
+        <span>Где купить</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs">
+      Главная <span class="sep">/</span> Каталог декоров <span class="sep">/</span> <strong>№ 270Л Армони</strong>
+    </div>
+
+    <section class="product-grid">
+      <!-- Left: Kitchen Photo Renders + Matte/Glossy Switcher -->
+      <div class="gallery-card">
+        <div class="gallery-toolbar">
+          <div class="toolbar-label">Интерьер и декор · Фоторендер</div>
+          <div class="segmented" role="tablist" aria-label="Тип поверхности">
+            <button type="button" class="active" data-finish="matte">Матовый (Л)</button>
+            <button type="button" data-finish="glossy">Глянцевый (Г)</button>
+          </div>
+        </div>
+
+        <div class="main-stage" id="mainStage" title="Нажмите для увеличения">
+          <img id="mainImage" src="assets/kitchen_01_matte.jpg" alt="Столешница 270Л Армони в интерьере" />
+          <div class="stage-badge" id="stageBadge">Фронтальный вид · Матовый (Л)</div>
+        </div>
+
+        <div class="thumbs" id="thumbs">
+          <button type="button" class="thumb active" data-idx="0" data-label="Фронтальный вид">
+            <img src="assets/kitchen_01_matte.jpg" alt="Фронтальный вид" />
+          </button>
+          <button type="button" class="thumb" data-idx="1" data-label="Общий ракурс сверху">
+            <img src="assets/kitchen_02_matte.jpg" alt="Общий ракурс сверху" />
+          </button>
+          <button type="button" class="thumb" data-idx="2" data-label="Крупный план столешницы и фартука">
+            <img src="assets/kitchen_03_matte.jpg" alt="Крупный план" />
+          </button>
+          <button type="button" class="thumb" data-idx="3" data-label="Макро кромки 16 мм (R = 8 мм)">
+            <img src="assets/kitchen_04_matte.jpg" alt="Макро кромки 16 мм" />
+          </button>
+          <button type="button" class="thumb" data-idx="4" data-label="Оригинальный скан декора 270Л Армони">
+            <img src="assets/decor_270L_armoni.jpg" alt="Скан декора 270Л Армони" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Characteristics -->
+      <div>
+        <div class="badge-new">Новинка · Калиброванный цвет</div>
+        <h1>№ 270Л Армони</h1>
+        <div class="subtitle">Коллекция «Эталон» · Постформинг 16 мм с полукруглым завалом R8</div>
+
+        <table class="spec-table">
+          <tr><td>Номер и название декора</td><td>№ 270Л Армони</td></tr>
+          <tr><td>Коллекция</td><td>Эталон</td></tr>
+          <tr><td>Тип поверхности</td><td>Глянцевый, Матовый</td></tr>
+          <tr><td>Тиснение</td><td>«Л» — алмазная крошка</td></tr>
+          <tr><td>Толщина</td><td>6мм, 16мм, 25мм, 38мм, 60мм</td></tr>
+          <tr><td>Длина</td><td>3000мм</td></tr>
+          <tr><td>Ширина</td><td>600мм, 800мм, 900мм, 1200мм</td></tr>
+        </table>
+
+        <div class="color-note">
+          <strong>Точная передача цвета:</strong> оттенок декора в 3D-рендерах откалиброван по эталонной цветокоррекции реального пластика без паразитной желтизны и высветления. Переключатель сверху позволяет мгновенно сравнить матовое и глянцевое исполнение в одном интерьере.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="two-col-showcase">
+        <!-- 360 Corner Widget (WITHOUT switcher) -->
+        <div class="viewer-360">
+          <div class="section-head" style="margin-bottom: 12px;">
+            <div>
+              <h2>3D-обзор уголка 360°</h2>
+              <p>Покрутите образец мышкой или пальцем, чтобы рассмотреть профиль кромки</p>
+            </div>
+          </div>
+          <div class="viewer-canvas" id="viewer360">
+            <img id="img360" src="assets/corner_preview.jpg" alt="3D-обзор уголка 270Л Армони" />
+          </div>
+          <div class="viewer-hud">
+            <span id="status360">Предпросмотр уголка (полная 360°-серия из 36 кадров будет подключена после рендера)</span>
+            <button type="button" class="btn-ghost" id="btnAutoSpin" style="display:none;">Авто-вращение</button>
+          </div>
+        </div>
+
+        <!-- Black Placeholder for Final 4s Video -->
+        <div class="video-card">
+          <div class="section-head" style="margin-bottom: 12px;">
+            <div>
+              <h2>3D-видеооблёт столешницы</h2>
+              <p>Плавная видеопрезентация (4 сек) для карточки декора</p>
+            </div>
+          </div>
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="play-circle"><div class="play-triangle"></div></div>
+            <h3>Заглушка под финальное 3D-видео</h3>
+            <p>Сюда будет встроен финальный 4-секундный 3D-пролёт по кухне с откалиброванным цветом декора.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Демонстрационная страница концепта визуализации для фабрики СКИФ · Декор № 270Л Армони
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+    <img id="lightboxImg" src="" alt="Увеличенный рендер" />
+  </div>
+
+  <script>
+    const SHOTS = [
+      { label: "Фронтальный вид", matte: "assets/kitchen_01_matte.jpg", glossy: "assets/kitchen_01_glossy.jpg" },
+      { label: "Общий ракурс сверху", matte: "assets/kitchen_02_matte.jpg", glossy: "assets/kitchen_02_glossy.jpg" },
+      { label: "Крупный план столешницы и фартука", matte: "assets/kitchen_03_matte.jpg", glossy: "assets/kitchen_03_glossy.jpg" },
+      { label: "Макро кромки 16 мм (R = 8 мм)", matte: "assets/kitchen_04_matte.jpg", glossy: "assets/kitchen_04_glossy.jpg" },
+      { label: "Оригинальный скан декора 270Л Армони", matte: "assets/decor_270L_armoni.jpg", glossy: "assets/decor_270L_armoni.jpg" },
+    ];
+
+    let curIdx = 0;
+    let curFinish = "matte";
+
+    const mainImage = document.getElementById("mainImage");
+    const stageBadge = document.getElementById("stageBadge");
+    const finishBtns = document.querySelectorAll(".segmented button");
+    const thumbBtns = document.querySelectorAll(".thumb");
+
+    function updateGallery() {
+      const s = SHOTS[curIdx];
+      mainImage.src = s[curFinish];
+      const fLabel = curIdx === 4 ? "Эталон пластика" : (curFinish === "matte" ? "Матовый (Л)" : "Глянцевый (Г)");
+      stageBadge.textContent = `${s.label} · ${fLabel}`;
+      thumbBtns.forEach((btn, i) => {
+        btn.classList.toggle("active", i === curIdx);
+        if (i < 4) btn.querySelector("img").src = SHOTS[i][curFinish];
+      });
+    }
+
+    finishBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        finishBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        curFinish = btn.dataset.finish;
+        updateGallery();
+      });
+    });
+
+    thumbBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        curIdx = Number(btn.dataset.idx);
+        updateGallery();
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.getElementById("mainStage").addEventListener("click", () => {
+      lightboxImg.src = mainImage.src;
+      lightbox.classList.add("open");
+    });
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+
+    // 360 Turntable Engine (auto-activates when assets/corner_360/frame_00.jpg .. frame_35.jpg exist)
+    (function init360() {
+      const TOTAL = 36;
+      const frames = [];
+      const img360 = document.getElementById("img360");
+      const viewer = document.getElementById("viewer360");
+      const status = document.getElementById("status360");
+      const btnAuto = document.getElementById("btnAutoSpin");
+
+      const probe = new Image();
+      probe.onload = () => {
+        for (let i = 0; i < TOTAL; i++) {
+          const im = new Image();
+          im.src = `assets/corner_360/frame_${String(i).padStart(2, "0")}.jpg`;
+          frames.push(im);
+        }
+        let idx = 0, dragging = false, startX = 0, autoTimer = null;
+        btnAuto.style.display = "inline-block";
+
+        function show(i) {
+          idx = ((i % TOTAL) + TOTAL) % TOTAL;
+          img360.src = frames[idx].src;
+          status.textContent = `Угол обзора: ${idx * (360 / TOTAL)}° · потяните мышкой или пальцем`;
+        }
+        show(0);
+
+        viewer.addEventListener("pointerdown", e => {
+          dragging = true; startX = e.clientX;
+          if (autoTimer) { clearInterval(autoTimer); autoTimer = null; btnAuto.textContent = "Авто-вращение"; }
+          viewer.setPointerCapture(e.pointerId);
+        });
+        viewer.addEventListener("pointermove", e => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) >= 12) {
+            const step = dx > 0 ? 1 : -1;
+            startX = e.clientX;
+            show(idx + step);
+          }
+        });
+        viewer.addEventListener("pointerup", () => { dragging = false; });
+        btnAuto.addEventListener("click", () => {
+          if (autoTimer) {
+            clearInterval(autoTimer); autoTimer = null; btnAuto.textContent = "Авто-вращение";
+          } else {
+            btnAuto.textContent = "Пауза";
+            autoTimer = setInterval(() => show(idx + 1), 90);
+          }
+        });
+      };
+      probe.src = "assets/corner_360/frame_00.jpg";
+    })();
+  </script>
+</body>
+</html>
