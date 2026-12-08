@@ -21533,6 +21533,27 @@
     box-shadow: 0 24px 64px rgba(0,0,0,0.35); position: relative;
     font-family: inherit; color: #212529;
   }
+  #modalInterior .skif-modal {
+    display: flex; flex-direction: column; overflow: hidden; padding: 0;
+    max-height: 94vh;
+  }
+  .skif-modal-sticky-top {
+    flex-shrink: 0; position: relative; z-index: 3;
+    background: #fff; padding: 16px 24px 12px;
+    border-bottom: 1px solid #e9ecef; border-radius: 14px 14px 0 0;
+  }
+  .skif-modal-sticky-top .skif-modal-head { margin-bottom: 10px; }
+  .skif-modal-sticky-top .skif-cfg-bar { margin-bottom: 0; }
+  .skif-modal-scroll {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    padding: 14px 24px 20px;
+  }
+  #modalInterior .skif-stage {
+    aspect-ratio: 4 / 3; width: 100%; max-width: calc(58vh * 4 / 3); margin: 0 auto;
+  }
+  #modalInterior .skif-thumbs {
+    max-width: calc(58vh * 4 / 3); margin: 10px auto 0;
+  }
   .skif-modal-head {
     display: flex; align-items: center; justify-content: space-between;
     gap: 14px; flex-wrap: wrap; margin-bottom: 14px; padding-right: 40px;
@@ -21615,43 +21636,47 @@
 <!-- Modal 1: Interior Configurator (Finish x Thickness x Width, 18 variants x 3 angles) -->
 <div class="skif-modal-backdrop" id="modalInterior">
   <div class="skif-modal">
-    <button type="button" class="skif-modal-close" data-close="modalInterior">&times;</button>
-    <div class="skif-modal-head">
-      <h3 class="skif-modal-title"><span class="skif-pill-code">№270Л</span> Армони — Пример интерьера</h3>
-    </div>
-    <div class="skif-cfg-bar">
-      <div class="skif-cfg-group">
-        <span class="skif-cfg-label">Поверхность:</span>
-        <div class="skif-finish-switch" id="finishSwitch">
-          <button type="button" class="active" data-finish="matte">Матовый (Л)</button>
-          <button type="button" data-finish="glossy">Глянцевый (Г)</button>
+    <div class="skif-modal-sticky-top">
+      <button type="button" class="skif-modal-close" data-close="modalInterior">&times;</button>
+      <div class="skif-modal-head">
+        <h3 class="skif-modal-title"><span class="skif-pill-code">№270Л</span> Армони — Пример интерьера</h3>
+      </div>
+      <div class="skif-cfg-bar">
+        <div class="skif-cfg-group">
+          <span class="skif-cfg-label">Поверхность:</span>
+          <div class="skif-finish-switch" id="finishSwitch">
+            <button type="button" class="active" data-finish="matte">Матовый (Л)</button>
+            <button type="button" data-finish="glossy">Глянцевый (Г)</button>
+          </div>
+        </div>
+        <div class="skif-cfg-group">
+          <span class="skif-cfg-label">Толщина:</span>
+          <div class="skif-finish-switch" id="thickSwitch">
+            <button type="button" class="active" data-thick="16">16 мм</button>
+            <button type="button" data-thick="38">38 мм</button>
+            <button type="button" data-thick="60">60 мм</button>
+          </div>
+        </div>
+        <div class="skif-cfg-group">
+          <span class="skif-cfg-label">Ширина:</span>
+          <div class="skif-finish-switch" id="widthSwitch">
+            <button type="button" data-width="600">600 мм</button>
+            <button type="button" class="active" data-width="800">800 мм</button>
+            <button type="button" data-width="1200">1200 мм</button>
+          </div>
         </div>
       </div>
-      <div class="skif-cfg-group">
-        <span class="skif-cfg-label">Толщина:</span>
-        <div class="skif-finish-switch" id="thickSwitch">
-          <button type="button" class="active" data-thick="16">16 мм</button>
-          <button type="button" data-thick="38">38 мм</button>
-          <button type="button" data-thick="60">60 мм</button>
-        </div>
-      </div>
-      <div class="skif-cfg-group">
-        <span class="skif-cfg-label">Ширина:</span>
-        <div class="skif-finish-switch" id="widthSwitch">
-          <button type="button" data-width="600">600 мм</button>
-          <button type="button" class="active" data-width="800">800 мм</button>
-          <button type="button" data-width="1200">1200 мм</button>
-        </div>
-      </div>
     </div>
-    <div class="skif-stage">
-      <img id="interiorMainImg" src="assets/kitchen_cfg/t16_w800_matte_01.webp" alt="Интерьер 270Л Армони">
-      <div class="skif-stage-caption" id="interiorCaption">Фронтальный вид · Матовый (Л) · 16 мм × 800 мм</div>
-    </div>
-    <div class="skif-thumbs" id="interiorThumbs">
-      <button type="button" class="skif-thumb active" data-idx="0"><img src="assets/kitchen_cfg/t16_w800_matte_01.webp" alt="Фронтальный вид"></button>
-      <button type="button" class="skif-thumb" data-idx="1"><img src="assets/kitchen_cfg/t16_w800_matte_02.webp" alt="Верхняя диагональ"></button>
-      <button type="button" class="skif-thumb" data-idx="2"><img src="assets/kitchen_cfg/t16_w800_matte_03.webp" alt="Крупный план"></button>
+    <div class="skif-modal-scroll">
+      <div class="skif-stage">
+        <img id="interiorMainImg" src="assets/kitchen_cfg/t16_w800_matte_01.webp" alt="Интерьер 270Л Армони">
+        <div class="skif-stage-caption" id="interiorCaption">Фронтальный вид · Матовый (Л) · 16 мм × 800 мм</div>
+      </div>
+      <div class="skif-thumbs" id="interiorThumbs">
+        <button type="button" class="skif-thumb active" data-idx="0"><img src="assets/kitchen_cfg/t16_w800_matte_01.webp" alt="Фронтальный вид"></button>
+        <button type="button" class="skif-thumb" data-idx="1"><img src="assets/kitchen_cfg/t16_w800_matte_02.webp" alt="Верхняя диагональ"></button>
+        <button type="button" class="skif-thumb" data-idx="2"><img src="assets/kitchen_cfg/t16_w800_matte_03.webp" alt="Крупный план"></button>
+      </div>
     </div>
   </div>
 </div>
